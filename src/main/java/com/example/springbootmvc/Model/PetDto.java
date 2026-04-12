@@ -1,22 +1,18 @@
 package com.example.springbootmvc.Model;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 import java.util.Objects;
 
-public class Pet {
-
+public class PetDto {
 
     private Long id;
 
     @NotBlank
     private final String name;
-
-
     private final Long UserId;
 
-    public Pet(Long id,String name, Long userId) {
+    public PetDto(Long id, String name, Long userId) {
         this.id = id;
         this.name = name;
         this.UserId = userId;
@@ -41,8 +37,8 @@ public class Pet {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Pet pet = (Pet) o;
-        return Objects.equals(id, pet.id) && Objects.equals(name, pet.name) && Objects.equals(UserId, pet.UserId);
+        PetDto petDto = (PetDto) o;
+        return Objects.equals(id, petDto.id) && Objects.equals(name, petDto.name) && Objects.equals(UserId, petDto.UserId);
     }
 
     @Override
@@ -52,7 +48,7 @@ public class Pet {
 
     @Override
     public String toString() {
-        return "Pet{" +
+        return "PetDto{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", UserId=" + UserId +

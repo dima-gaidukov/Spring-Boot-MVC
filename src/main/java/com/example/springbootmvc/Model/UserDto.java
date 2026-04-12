@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class User {
+public class UserDto {
 
 
     private Long id;
@@ -22,14 +22,14 @@ public class User {
     @Max(100)
     private final Integer age;
 
-    private List<Pet>  pets;
+    private List<PetDto> petDtos;
 
-    public User(Long id,String name, String email, int age) {
+    public UserDto(Long id, String name, String email, int age) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.age = age;
-        this.pets = new ArrayList<>();
+        this.petDtos = new ArrayList<>();
     }
 
     public String getEmail() {
@@ -52,33 +52,33 @@ public class User {
         return age;
     }
 
-    public List<Pet> getPets() {
-        return pets;
+    public List<PetDto> getPets() {
+        return petDtos;
     }
 
-    public void setPets(List<Pet> pets) {
-        this.pets = pets;
+    public void setPets(List<PetDto> petDtos) {
+        this.petDtos = petDtos;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        User user = (User) o;
-        return age == user.age && Objects.equals(id, user.id) && Objects.equals(name, user.name) && Objects.equals(pets, user.pets);
+        UserDto userDto = (UserDto) o;
+        return age == userDto.age && Objects.equals(id, userDto.id) && Objects.equals(name, userDto.name) && Objects.equals(petDtos, userDto.petDtos);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, age, pets);
+        return Objects.hash(id, name, age, petDtos);
     }
 
     @Override
     public String toString() {
-        return "User{" +
+        return "UserDto{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", age=" + age +
-                ", pets=" + pets +
+                ", petDtos=" + petDtos +
                 '}';
     }
 }

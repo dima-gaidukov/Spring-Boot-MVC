@@ -1,5 +1,5 @@
 package com.example.springbootmvc.Controller;
-import com.example.springbootmvc.Model.Pet;
+import com.example.springbootmvc.Model.PetDto;
 import com.example.springbootmvc.Service.PetService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -18,11 +18,11 @@ public class PetController {
     }
 
     @PostMapping("/pet")
-    public ResponseEntity<Pet> createPet(@RequestBody @Valid Pet createToPet,Long userId) {
+    public ResponseEntity<PetDto> createPet(@RequestBody @Valid PetDto createToPetDto, Long userId) {
 
-        log.info("createPet: createPet ={}",createToPet);
+        log.info("createPet: createPet ={}", createToPetDto);
 
-        var newPet = petService.createPet(createToPet,userId);
+        var newPet = petService.createPet(createToPetDto,userId);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(newPet);
@@ -39,6 +39,21 @@ public class PetController {
         return ResponseEntity
                 .status(HttpStatus.NO_CONTENT)
                 .build();
+
+    }
+
+    @GetMapping("/pet/{id}")
+    public ResponseEntity<PetDto> getPetById(@PathVariable("id") Long id) {
+        log.info("getPetById: getPetById ={}",id);
+
+        return petService.getPetById(id);
+    }
+
+    @PutMapping("/pet/{id}")
+    public ResponseEntity<PetDto> updatePet(@PathVariable ("id") Long id, @RequestBody @Valid PetDto updateToPetDto){
+
+        log.info("updatePet: updatePet ={}", updateToPetDto);
+        return  petService.updatePet(id, updateToPetDto);
 
     }
 }

@@ -1,5 +1,5 @@
 package com.example.springbootmvc.Controller;
-import com.example.springbootmvc.Model.User;
+import com.example.springbootmvc.Model.UserDto;
 import com.example.springbootmvc.Service.UserService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -20,11 +20,11 @@ public class UserController {
 
 
     @PostMapping("/User")
-    public ResponseEntity<User> createUser(@RequestBody @Valid User createToUser) {
+    public ResponseEntity<UserDto> createUser(@RequestBody @Valid UserDto createToUserDto) {
 
-        log.info("createUser: createUSer ={}",createToUser);
+        log.info("createUser: createUSer ={}", createToUserDto);
 
-        var newUser = userService.createUser(createToUser);
+        var newUser = userService.createUser(createToUserDto);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(newUser);
@@ -32,10 +32,10 @@ public class UserController {
     }
 
     @PutMapping("/User/{id}")
-    public User updateUser(@PathVariable ("id") Long id, @RequestBody @Valid User updateToUser) {
+    public ResponseEntity<UserDto> updateUser(@PathVariable ("id") Long id, @RequestBody @Valid UserDto updateToUserDto) {
 
-        log.info("updateUserId: id={},updateToUser={}",id,updateToUser);
-        return userService.updateUser(id,updateToUser);
+        log.info("updateUserId: id={},updateToUserDto={}",id, updateToUserDto);
+        return userService.updateUser(id, updateToUserDto);
 
     }
 
@@ -49,23 +49,14 @@ public class UserController {
                 .status(HttpStatus.NO_CONTENT)
                 .build();
 
-
     }
 
     @GetMapping("/User/{id}")
-    public User getByUserId(@PathVariable ("id") Long id) {
+    public ResponseEntity<UserDto> getByUserId(@PathVariable ("id") Long id) {
 
         log.info("deleteUser: id={}",id);
 
         return userService.getByUserId(id);
 
-
     }
-
-
-
-
-
-
-
 }

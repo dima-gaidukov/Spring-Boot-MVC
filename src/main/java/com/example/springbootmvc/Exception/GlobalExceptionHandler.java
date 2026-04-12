@@ -1,6 +1,4 @@
 package com.example.springbootmvc.Exception;
-
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -41,10 +39,8 @@ public class GlobalExceptionHandler {
 
         );
         return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .status(HttpStatus.BAD_REQUEST)
                 .body(errorDto);
-
-
     }
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<ErrorExceptionDto> handleException(NoSuchElementException e) {
@@ -52,16 +48,13 @@ public class GlobalExceptionHandler {
         log.error("Такого пользователя нет" + e);
 
         var errorDto = new ErrorExceptionDto(
-                "User not found",
+                "UserDto not found",
                 e.getMessage(),
                 LocalDateTime.now()
-
         );
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(errorDto);
-
-
     }
 
 }

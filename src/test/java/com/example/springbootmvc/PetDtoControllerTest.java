@@ -1,22 +1,16 @@
 package com.example.springbootmvc;
-
-
 import com.example.springbootmvc.Controller.PetController;
-import com.example.springbootmvc.Model.Pet;
+import com.example.springbootmvc.Model.PetDto;
+import com.example.springbootmvc.Model.UserDto;
 import com.example.springbootmvc.Service.PetService;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
-import com.example.springbootmvc.Controller.UserController;
-import com.example.springbootmvc.Model.User;
 import com.example.springbootmvc.Service.UserService;
 import org.springframework.http.MediaType;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
-import tools.jackson.databind.ObjectMapper;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
@@ -25,7 +19,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(PetController.class)
-public class PetControllerTest {
+public class PetDtoControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -43,14 +37,14 @@ public class PetControllerTest {
     @Test
     void createPet_ShouldReturn201() throws Exception {
 
-        var user = new User(0L,"dima","dima@mail.ru",20);
+        var user = new UserDto(0L,"dima","dima@mail.ru",20);
         when(userService.createUser(any())).thenReturn(user);
 
-        Pet pet = new Pet(0L,"Tuzik",0L);
+        PetDto petDto = new PetDto(0L,"Tuzik",0L);
 
-        when(petService.createPet(any(Pet.class),any())).thenReturn(pet);
+        when(petService.createPet(any(PetDto.class),any())).thenReturn(petDto);
 
-        String petJson = objectMapper.writeValueAsString(pet);
+        String petJson = objectMapper.writeValueAsString(petDto);
         mockMvc.perform(post("/pet")
                 .content(petJson)
                 .contentType(MediaType.APPLICATION_JSON))
@@ -62,20 +56,18 @@ public class PetControllerTest {
     @Test
     void deletePet_ShouldReturn204() throws Exception {
 
-        var user = new User(0L,"dima","dima@mail.ru",20);
+        var user = new UserDto(0L,"dima","dima@mail.ru",20);
         when(userService.createUser(any())).thenReturn(user);
 
-        Pet pet = new Pet(0L,"Tuzik",0L);
+        PetDto petDto = new PetDto(0L,"Tuzik",0L);
 
         doNothing().when(petService).deletePet(any(), any());
-        String petJson = objectMapper.writeValueAsString(pet);
+        String petJson = objectMapper.writeValueAsString(petDto);
         mockMvc.perform(delete("/pet/0")
                         .param("userId","0")
                 .content(petJson)
                 .content(MediaType.APPLICATION_JSON_VALUE))
                 .andExpect(status().isNoContent());
-
-
 
     }
 

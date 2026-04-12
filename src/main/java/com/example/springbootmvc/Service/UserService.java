@@ -1,6 +1,7 @@
 package com.example.springbootmvc.Service;
-import com.example.springbootmvc.Model.User;
+import com.example.springbootmvc.Model.UserDto;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import java.util.*;
 
@@ -8,36 +9,36 @@ import java.util.*;
 public class UserService {
     private Long userCount = 0L;
 
-    private final Map<Long, User> userMap ;
+    private final Map<Long, UserDto> userMap ;
 
     public UserService() {
         this.userMap = new HashMap<>();
 
     }
 
-    public User createUser(@Valid User createToUser) {
+    public UserDto createUser(@Valid UserDto createToUserDto) {
 
         var count = userCount++;
-        var user = new User(count,createToUser.getName(),createToUser.getEmail(),createToUser.getAge());
+        var user = new UserDto(count, createToUserDto.getName(), createToUserDto.getEmail(), createToUserDto.getAge());
         userMap.put(count,user);
         return user;
 
     }
 
-    public User updateUser(Long id, @Valid User updateToUser) {
+    public ResponseEntity<UserDto> updateUser(Long id, @Valid UserDto updateToUserDto) {
 
         if(userMap.get(id) == null) {
 
-            throw new NoSuchElementException("User not found id=%s".formatted(id));
+            throw new NoSuchElementException("UserDto not found id=%s".formatted(id));
         }
 
-        var newUser = new User(
+        var newUser = new UserDto(
                 id,
-                updateToUser.getName(),
-                updateToUser.getEmail(),
-                updateToUser.getAge());
+                updateToUserDto.getName(),
+                updateToUserDto.getEmail(),
+                updateToUserDto.getAge());
         userMap.put(id,newUser);
-        return newUser;
+        return ResponseEntity.ok(newUser);
 
     }
 
@@ -45,16 +46,17 @@ public class UserService {
 
         var result = userMap.remove(id);
         if(result == null) {
-            throw new NoSuchElementException("User not found id=%s".formatted(id));
+            throw new NoSuchElementException("UserDto not found id=%s".formatted(id));
         }
 
     }
 
-    public User getByUserId(Long id) {
+    public ResponseEntity<UserDto> getByUserId(Long id) {
 
-        return Optional.ofNullable(userMap.get(id))
-                .orElseThrow(() -> new NoSuchElementException("User not found id=%s".formatted(id)));
+        UserDto userDto = Optional.ofNullable(userMap.get(id))
+                .orElseThrow(() -> new NoSuchElementException("UserDto not found id=%s".formatted(id)));
 
+        return ResponseEntity.ok(userDto);
 
     }
 }
