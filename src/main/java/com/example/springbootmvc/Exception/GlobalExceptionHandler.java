@@ -1,0 +1,60 @@
+package com.example.springbootmvc.Exception;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.View;
+import java.time.LocalDateTime;
+import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
+
+@ControllerAdvice
+public class GlobalExceptionHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    private final View error;
+    public GlobalExceptionHandler(View error){
+        this.error = error;
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorExceptionDto> handleException(MethodArgumentNotValidException e) {
+
+        log.error("Ошибка на сервере" + e);
+
+        String errorDetail = e.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> error.getField() + " : " + error.getDefaultMessage())
+                .collect(Collectors.joining(", "));
+
+        var errorDto = new ErrorExceptionDto(
+                "Ошибка на сервере",
+                e.getMessage(),
+                LocalDateTime.now()
+
+        );
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(errorDto);
+    }
+    @ExceptionHandler(NoSuchElementException.class)
+    public ResponseEntity<ErrorExceptionDto> handleException(NoSuchElementException e) {
+
+        log.error("Такого пользователя нет" + e);
+
+        var errorDto = new ErrorExceptionDto(
+                "UserDto not found",
+                e.getMessage(),
+                LocalDateTime.now()
+        );
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(errorDto);
+    }
+
+}
